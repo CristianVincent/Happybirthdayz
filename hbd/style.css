@@ -1,0 +1,90 @@
+/* Base setup */
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at bottom, #0b1220 0%, #000000 100%);
+  overflow: hidden;
+  cursor: crosshair;
+  height: 100vh;
+  position: relative;
+}
+
+/* Fireworks canvas (behind text) */
+canvas {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Centered and mobile-friendly birthday text */
+h1 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Poppins", "Source Sans Pro", sans-serif;
+  font-size: 2.4em; /* better fit for iPhone 11 Pro Max */
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.3;
+  background: linear-gradient(45deg, #ffd6ff, #cbaaff, #99e2ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: softGlow 3s ease-in-out infinite alternate;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+  user-select: none;
+  z-index: 2;
+  padding: 0 10px;
+}
+
+/* Softer, slower glow */
+@keyframes softGlow {
+  from {
+    text-shadow: 0 0 6px rgba(255, 200, 255, 0.4),
+                 0 0 15px rgba(180, 160, 255, 0.3);
+  }
+  to {
+    text-shadow: 0 0 10px rgba(255, 220, 255, 0.6),
+                 0 0 20px rgba(180, 190, 255, 0.5);
+  }
+}
+
+/* Starry animated background */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: transparent;
+  background-image: radial-gradient(1px 1px at 20px 30px, #ffffff 70%, transparent),
+                    radial-gradient(1px 1px at 40px 70px, #ffffff 70%, transparent),
+                    radial-gradient(1px 1px at 60px 90px, #ffffff 70%, transparent),
+                    radial-gradient(1px 1px at 80px 130px, #ffffff 70%, transparent),
+                    radial-gradient(1px 1px at 120px 170px, #ffffff 70%, transparent),
+                    radial-gradient(1px 1px at 160px 210px, #ffffff 70%, transparent),
+                    radial-gradient(1px 1px at 200px 250px, #ffffff 70%, transparent);
+  background-repeat: repeat;
+  background-size: 250px 250px;
+  animation: twinkle 8s linear infinite;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* Subtle twinkle animation */
+@keyframes twinkle {
+  from { transform: translateY(0); opacity: 0.4; }
+  50%  { opacity: 0.6; }
+  to   { transform: translateY(-30px); opacity: 0.4; }
+}
+
+/* Optional: adjust for smaller screens */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2em;
+    letter-spacing: 0.5px;
+  }
+}
